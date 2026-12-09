@@ -33,6 +33,8 @@ namespace Game.Player
 
         CharacterAnimatorDriver _driver;
         PlayerRespawn _respawn;
+        Vector3 _shakeOrigin;
+        bool _shaking;
 
         /// <summary>Animator Controller du joueur (les clones s'en servent si leur prefab n'a pas d'Animator).</summary>
         public RuntimeAnimatorController AnimatorController => animator != null ? animator.runtimeAnimatorController : null;
@@ -62,6 +64,7 @@ namespace Game.Player
             // Orientation et teinte : seulement pour un personnage en sprite (un modèle 3D se tourne autrement).
             if (spriteRenderer == null) return;
 
+            UpdateChargeShake();
             spriteRenderer.flipX = controller.FacingLeft;
             var c = state switch
             {
@@ -73,6 +76,29 @@ namespace Game.Player
             if (_respawn != null && _respawn.IsInvulnerable)
                 c.a = Mathf.Sin(Time.time * blinkSpeed) > 0f ? 1f : 0.25f;
             spriteRenderer.color = c;
+        }
+
+        void UpdateChargeShake()
+        {
+            float amplitude = controller.ChargedJumpShake;
+            if (amplitude <= 0f)
+            {
+                StopChargeShake();
+                return;
+            }
+
+            var visual = spriteRenderer.transform;
+            if (!_shaking) _shakeOrigin = visual.localPosition;
+            _shaking = true;
+            visual.localPosition = _shakeOrigin + Vector3.right * (amplitude * Mathf.Sin(Time.time * 95f));
+        }
+
+        void OnDisable() => StopChargeShake();
+
+        void StopChargeShake()
+        {
+            if (_shaking && spriteRenderer != null) spriteRenderer.transform.localPosition = _shakeOrigin;
+            _shaking = false;
         }
     }
 }

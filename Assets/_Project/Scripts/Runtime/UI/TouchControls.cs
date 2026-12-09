@@ -29,6 +29,7 @@ namespace Game.UI
         [SerializeField] GameObject verticalArrows;
         [SerializeField] GameObject jumpButton;
         [SerializeField] GameObject dashButton;
+        [SerializeField] GameObject chargedJumpButton;
 
         PlayerAbilities _abilities;
 
@@ -55,6 +56,7 @@ namespace Game.UI
             SetActive(verticalArrows, useArrows && directional);
             SetActive(jumpButton, true);
             SetActive(dashButton, hasDash);
+            SetActive(chargedJumpButton, _abilities != null && _abilities.chargedJump);
         }
 
         static void SetActive(GameObject go, bool active)

@@ -54,6 +54,14 @@ namespace Game.Player
         [Min(0f)] public float dashSpeed = 20f;
         [Tooltip("Durée du dash (secondes). Distance ≈ dashSpeed × dashDuration.")]
         [Min(0f)] public float dashDuration = 0.15f;
+
+        [Header("Saut chargé")]
+        [Tooltip("Durée minimale de maintien avant de pouvoir déclencher le saut, en secondes.")]
+        [Min(0.01f)] public float chargedJumpTime = 0.5f;
+        [Tooltip("Hauteur du saut chargé, en unités Unity.")]
+        [Min(0.1f)] public float chargedJumpHeight = 4f;
+        [Tooltip("Déplacement horizontal maximum du sprite pendant le tremblement.")]
+        [Min(0f)] public float chargedJumpShake = 0.05f;
         [Min(0f)] public float dashCooldown = 0.1f;
         [Tooltip("Après un dash vers le haut, part de la vitesse verticale conservée (0 = on s'arrête net, 1 = tout).")]
         [Range(0f, 1f)] public float upDashMomentumKept = 0.4f;

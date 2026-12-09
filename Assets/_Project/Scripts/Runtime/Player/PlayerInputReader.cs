@@ -13,6 +13,7 @@ namespace Game.Player
         readonly InputAction _vertical;
         readonly InputAction _jump;
         readonly InputAction _dash;
+        readonly InputAction _chargedJump;
 
         public PlayerInputReader()
         {
@@ -41,6 +42,10 @@ namespace Game.Player
             _dash.AddBinding("<Keyboard>/x");
             _dash.AddBinding("<Gamepad>/buttonWest");
             _dash.AddBinding("<Gamepad>/rightTrigger");
+
+            _chargedJump = new InputAction("ChargedJump", InputActionType.Button);
+            _chargedJump.AddBinding("<Keyboard>/c");
+            _chargedJump.AddBinding("<Gamepad>/buttonNorth");
         }
 
         static void AddAxis(InputAction action, string negative, string positive) =>
@@ -52,8 +57,11 @@ namespace Game.Player
         public bool JumpHeld => _jump.IsPressed();
         public bool DashPressedThisFrame => _dash.WasPressedThisFrame();
 
-        public void Enable() { _move.Enable(); _vertical.Enable(); _jump.Enable(); _dash.Enable(); }
-        public void Disable() { _move.Disable(); _vertical.Disable(); _jump.Disable(); _dash.Disable(); }
+        public bool ChargedJumpPressed => _chargedJump.WasPressedThisFrame();
+        public bool ChargedJumpReleased => _chargedJump.WasReleasedThisFrame();
+
+        public void Enable() { _move.Enable(); _vertical.Enable(); _jump.Enable(); _dash.Enable(); _chargedJump.Enable(); }
+        public void Disable() { _move.Disable(); _vertical.Disable(); _jump.Disable(); _dash.Disable(); _chargedJump.Disable(); }
 
         public void Dispose()
         {
@@ -61,6 +69,7 @@ namespace Game.Player
             _vertical.Dispose();
             _jump.Dispose();
             _dash.Dispose();
+            _chargedJump.Dispose();
         }
     }
 }

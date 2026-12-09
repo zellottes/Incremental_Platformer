@@ -22,6 +22,10 @@ namespace Game.Player
         [Tooltip("Maintenir Saut en tombant fait planer.")]
         public bool glide;
 
+        [Header("Saut chargé")]
+        [Tooltip("Pouvoir débloqué par l'amélioration Saut chargé.")]
+        public bool chargedJump;
+
         [Header("Dash")]
         public bool dash;
         [Tooltip("Nombre de dashs avant de devoir toucher le sol ou un mur.")]

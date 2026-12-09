@@ -250,6 +250,7 @@ namespace Game.Incremental
         // ---------------------------------------------------------------- Mouvement / survie
 
         public bool HasWallJump => Sum(UpgradeEffect.UnlockWallJump) > 0;
+        public bool HasChargedJump => Sum(UpgradeEffect.UnlockChargedJump) > 0;
         public bool HasDash => Sum(UpgradeEffect.UnlockDash) > 0;
         public float MoveSpeedBonus => (float)Sum(UpgradeEffect.MoveSpeed);
         public int AirJumps => SumInt(UpgradeEffect.AirJump);

@@ -59,6 +59,12 @@ Par exemple, `Jump Height` est la hauteur max du saut en unités, et `Gravity Sc
 
 > ⚠️ Si tu changes la hauteur de saut, vérifie que le niveau reste faisable : les plateformes de la tour sont espacées de 2 unités en hauteur.
 
+**Saut chargé.** Le pouvoir s’achète avec `Upgrade_ChargedJump`, déjà inscrit dans le GameConfig. Glisse cet asset dans le champ `Upgrade` d’une `UpgradeBox`. Le prix se règle avec `Base Cost` (100 par défaut).
+
+Maintiens **C**, **Y** à la manette ou **CHARGE** au tactile en étant au sol. Le sprite tremble jusqu’à ce que le saut soit prêt. Relâche alors pour sauter. Relâcher trop tôt annule la charge. Le saut normal reste disponible.
+
+Dans **Config du mouvement → Saut chargé**, `Charged Jump Time` règle la durée minimale (0,5 s), `Charged Jump Height` la hauteur (4 unités) et `Charged Jump Shake` l’amplitude du tremblement (0,05 unité).
+
 ### Upgrades : `Data/Upgrades/` (Tools → Game → Dossier des upgrades)
 Chaque upgrade est un asset :
 | Valeur | Effet |

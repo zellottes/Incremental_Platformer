@@ -66,6 +66,8 @@ namespace Game.Incremental
         FastRespawn = 23,
         [Tooltip("Aucun effet direct : sert aux objets 'UpgradeUnlockable' du niveau (portes de raccourci…).")]
         Unlock = 24,
+        [Tooltip("Débloque le saut chargé.")]
+        UnlockChargedJump = 25,
     }
 
     /// <summary>

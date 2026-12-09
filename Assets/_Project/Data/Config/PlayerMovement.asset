@@ -20,12 +20,18 @@ MonoBehaviour:
   jumpCutGravityMultiplier: 2.5
   coyoteTime: 0.15
   inputBufferTime: 0.18
+  airJumpHeight: 2
   gravityScale: 2.5
   maxFallSpeed: 22
+  glideFallSpeed: 2.5
   wallSlideSpeed: 2
   wallJumpHeight: 2.2
   wallJumpPush: 7.5
   wallJumpControlLock: 0.15
   dashSpeed: 20
   dashDuration: 0.15
+  chargedJumpTime: 0.5
+  chargedJumpHeight: 10
+  chargedJumpShake: 0.05
   dashCooldown: 0.1
+  upDashMomentumKept: 0.4

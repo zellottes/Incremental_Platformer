@@ -47,6 +47,9 @@ namespace Game.Player
         bool _controlEnabled = true;
         Collider _lastBumped;
         float _lastBumpTime;
+        float _chargedJumpStarted = float.NegativeInfinity;
+        bool _chargedJumpQueued;
+        bool _chargedJumpAscending;
 
         PlayerMovementConfig Cfg => _stats.Config;
 
@@ -54,6 +57,8 @@ namespace Game.Player
         public bool FacingLeft { get; private set; }
         public Vector3 Velocity => _rb != null ? _rb.linearVelocity : Vector3.zero;
         public bool ControlEnabled => _controlEnabled;
+        public float ChargedJumpShake => Time.timeScale > 0f && _abilities.chargedJump &&
+            Time.time - _chargedJumpStarted < Cfg.chargedJumpTime ? Cfg.chargedJumpShake : 0f;
 
         public event Action Jumped;
         public event Action AirJumped;
@@ -78,12 +83,23 @@ namespace Game.Player
         }
 
         void OnEnable() => _input.Enable();
-        void OnDisable() => _input.Disable();
+        void OnDisable()
+        {
+            _input.Disable();
+            CancelChargedJump();
+        }
+
+        void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus) CancelChargedJump();
+        }
         void OnDestroy() => _input.Dispose();
 
         void Update()
         {
             if (!_controlEnabled) return;
+
+            ReadChargedJump();
 
             if (_input.JumpPressedThisFrame) _lastJumpPressedTime = Time.time;
             if (_input.DashPressedThisFrame) _lastDashPressedTime = Time.time;
@@ -91,6 +107,31 @@ namespace Game.Player
             float x = _input.MoveX;
             bool canTurn = State != PlayerState.Dashing && Time.time >= _wallJumpLockUntil;
             if (canTurn && Mathf.Abs(x) > 0.1f) FacingLeft = x < 0f;
+        }
+
+        void ReadChargedJump()
+        {
+            if (!_abilities.chargedJump || Time.timeScale == 0f)
+            {
+                CancelChargedJump();
+                return;
+            }
+
+            if (_input.ChargedJumpPressed && State == PlayerState.Grounded)
+                _chargedJumpStarted = Time.time;
+
+            if (_input.ChargedJumpReleased)
+            {
+                _chargedJumpQueued = !float.IsNegativeInfinity(_chargedJumpStarted) &&
+                    Time.time - _chargedJumpStarted >= Cfg.chargedJumpTime;
+                _chargedJumpStarted = float.NegativeInfinity;
+            }
+        }
+
+        void CancelChargedJump()
+        {
+            _chargedJumpStarted = float.NegativeInfinity;
+            _chargedJumpQueued = false;
         }
 
         void FixedUpdate()
@@ -108,6 +149,8 @@ namespace Game.Player
 
             bool grounded = CheckGround(v);
             int wallDir = grounded ? 0 : CheckWall();
+            if (!grounded || !_abilities.chargedJump) CancelChargedJump();
+            if (v.y <= 0f) _chargedJumpAscending = false;
 
             if (grounded)
             {
@@ -135,6 +178,8 @@ namespace Game.Player
 
             if (now < _dashEndTime)
             {
+                CancelChargedJump();
+                _chargedJumpAscending = false;
                 State = PlayerState.Dashing;
                 _wasDashing = true;
                 _rb.linearVelocity = new Vector3(_dashDir.x, _dashDir.y, 0f) * Cfg.dashSpeed;
@@ -161,7 +206,16 @@ namespace Game.Player
 
             // --- Saut : sol (avec coyote time) > wall jump > saut en l'air ------------
             bool jumpBuffered = now - _lastJumpPressedTime <= Cfg.inputBufferTime;
-            if (jumpBuffered)
+            if (_chargedJumpQueued)
+            {
+                v.y = JumpVelocity(Cfg.chargedJumpHeight);
+                _lastGroundedTime = float.NegativeInfinity;
+                ConsumeJump(ref sliding);
+                _chargedJumpAscending = true;
+                grounded = false;
+                Jumped?.Invoke();
+            }
+            else if (jumpBuffered)
             {
                 if (now - _lastGroundedTime <= Cfg.coyoteTime)
                 {
@@ -191,7 +245,8 @@ namespace Game.Player
 
             // --- Gravité (saut variable : relâcher Saut en montée = gravité renforcée) ---
             float gravity = Physics.gravity.y * Cfg.gravityScale;
-            if (v.y > 0f && !_input.JumpHeld) gravity *= Cfg.jumpCutGravityMultiplier;
+            if (v.y > 0f && !_input.JumpHeld && !_chargedJumpAscending)
+                gravity *= Cfg.jumpCutGravityMultiplier;
             v.y += gravity * dt;
 
             bool gliding = _abilities.glide && !grounded && !sliding && v.y < 0f && _input.JumpHeld;
@@ -215,6 +270,8 @@ namespace Game.Player
         {
             _lastJumpPressedTime = float.NegativeInfinity;
             sliding = false;
+            CancelChargedJump();
+            _chargedJumpAscending = false;
         }
 
         /// <summary>Recharge les sauts en l'air et les dashs (au sol ou accroché à un mur).</summary>
@@ -301,7 +358,12 @@ namespace Game.Player
         public void SetControlEnabled(bool enabled)
         {
             _controlEnabled = enabled;
-            if (!enabled && _rb != null) _rb.linearVelocity = Vector3.zero;
+            if (!enabled)
+            {
+                CancelChargedJump();
+                _chargedJumpAscending = false;
+                if (_rb != null) _rb.linearVelocity = Vector3.zero;
+            }
         }
 
         /// <summary>Téléporte le joueur et remet son état de mouvement à zéro (respawn).</summary>
@@ -313,6 +375,8 @@ namespace Game.Player
             _rb.linearVelocity = Vector3.zero;
             _dashEndTime = float.NegativeInfinity;
             _wasDashing = false;
+            CancelChargedJump();
+            _chargedJumpAscending = false;
             RefillAirResources();
             _wallJumpLockUntil = 0f;
             _lastJumpPressedTime = float.NegativeInfinity;
