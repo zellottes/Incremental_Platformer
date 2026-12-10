@@ -110,7 +110,7 @@ MonoBehaviour:
   spriteRenderer: {fileID: 1892850588427060575}
   animator: {fileID: 2649964079811971434}
   referenceRunSpeed: 7
-  normalColor: {r: 0.95, g: 0.35, b: 0.4, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
   wallSlideColor: {r: 1, g: 0.6, b: 0.45, a: 1}
   dashColor: {r: 1, g: 1, b: 1, a: 1}
   glideColor: {r: 0.75, g: 0.6, b: 1, a: 1}
