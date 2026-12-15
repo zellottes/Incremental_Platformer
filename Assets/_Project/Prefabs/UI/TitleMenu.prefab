@@ -630,8 +630,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 45.699997}
-  m_SizeDelta: {x: -1315.3, y: -572.8}
+  m_AnchoredPosition: {x: -0.00012207031, y: -17.720093}
+  m_SizeDelta: {x: -1363.8901, y: -531.8001}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2060179621572376566
 CanvasRenderer:
@@ -661,7 +661,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4354952550296478604, guid: 8bace025caf086e41b496ac0c35defed, type: 3}
+  m_Sprite: {fileID: 4593483666622147824, guid: 9ca4fb6cb8be39e48808b69cbae2f0f6, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1165,8 +1165,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -166.7}
-  m_SizeDelta: {x: 605.2, y: 435.2}
+  m_AnchoredPosition: {x: 0, y: -188.6}
+  m_SizeDelta: {x: 605.2, y: 378.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3049962841003289430
 CanvasRenderer:
@@ -2229,8 +2229,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 18.49003}
-  m_SizeDelta: {x: 0, y: -36.97994}
+  m_AnchoredPosition: {x: 0, y: 62.640026}
+  m_SizeDelta: {x: 0, y: 51.319954}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &90262311654651790
 CanvasRenderer:
@@ -2269,8 +2269,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278199648
-  m_fontColor: {r: 0.3773585, g: 0.1453228, b: 0, a: 1}
+    rgba: 4279835459
+  m_fontColor: {r: 0.26415092, g: 0.10480734, b: 0.09843359, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
