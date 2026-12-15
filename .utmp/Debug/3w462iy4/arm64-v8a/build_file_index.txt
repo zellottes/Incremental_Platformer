@@ -1,0 +1,3 @@
+C:\Users\Zellotes\Desktop\unity projet\Incremental_Platformer\Library\PramData\AndroidApplicationController\Cache\com.DefaultCompany.IncrementalPlatformer\gradle-project\unityLibrary\src\main\cpp\CMakeLists.txt
+C:\Users\Zellotes\Desktop\unity projet\Incremental_Platformer\Library\PramData\AndroidApplicationController\Cache\com.DefaultCompany.IncrementalPlatformer\gradle-project\unityLibrary\src\main\cpp\FramePacing\CMakeLists.txt
+C:\Users\Zellotes\Desktop\unity projet\Incremental_Platformer\Library\PramData\AndroidApplicationController\Cache\com.DefaultCompany.IncrementalPlatformer\gradle-project\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt
