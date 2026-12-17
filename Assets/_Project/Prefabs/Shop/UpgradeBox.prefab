@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 1283589033954694477}
   - component: {fileID: 5239206220436838809}
   - component: {fileID: 1886105445142280797}
+  - component: {fileID: 812650110000000023}
   m_Layer: 0
   m_Name: UpgradeBox
   m_TagString: Untagged
@@ -254,6 +255,20 @@ MonoBehaviour:
   maxedColor: {r: 0.3, g: 0.3, b: 0.32, a: 1}
   bumpHeight: 0.25
   animDuration: 0.25
+--- !u!114 &812650110000000023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5165411197572583013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 555a80f78cc9484eaad1b7d21fb6d3fc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Game.Runtime::Game.UI.ShopLabelOverlay
+  canvas: {fileID: 812650110000000022}
+  label: {fileID: 7924765256719197295}
 --- !u!1 &8185555441022568695
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,15 +362,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 46
-  m_fontSizeBase: 46
+  m_fontSize: 34
+  m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 27
-  m_fontSizeMax: 46
+  m_fontSizeMin: 34
+  m_fontSizeMax: 34
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
