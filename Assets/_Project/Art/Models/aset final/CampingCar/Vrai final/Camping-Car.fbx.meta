@@ -1,9 +1,39 @@
 fileFormatVersion: 2
-guid: fe6f3b29bab84463bef73e444d9a630a
+guid: 117635d19a500304a973f16d94190b6a
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: texture
+    second: {fileID: 2100000, guid: a4c07371f76ac064b90383c1f6bd4d57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: texture_1
+    second: {fileID: 2100000, guid: db8c862ffbf929548b12a33db48de133, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: texture_2
+    second: {fileID: 2100000, guid: 12e0158270f212f428b9cbefce0a5d1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: texture_3
+    second: {fileID: 2100000, guid: a7d20e76dd0281840bb6bdf6895cded0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: texture_4
+    second: {fileID: 2100000, guid: 18628167891cc35439e68253f25ee249, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: texture_5
+    second: {fileID: 2100000, guid: 8763481ad3fd4194fbbdc14b250c6d67, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -34,9 +64,9 @@ ModelImporter:
     isReadable: 0
   meshes:
     lODScreenPercentages: []
-    globalScale: 2.1
+    globalScale: 1
     meshCompression: 0
-    addColliders: 1
+    addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     preBakeConvexCollisionMesh: 0
