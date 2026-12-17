@@ -1531,7 +1531,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "MALLOW \nUP"
+  m_text: 'MARCHE
+
+    MALLOW
+
+'
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 9b887eee21d024e4eafeac0f7408c1f5, type: 2}
   m_sharedMaterial: {fileID: -467300821502423011, guid: 9b887eee21d024e4eafeac0f7408c1f5, type: 2}
