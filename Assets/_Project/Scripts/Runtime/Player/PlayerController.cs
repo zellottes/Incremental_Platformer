@@ -50,6 +50,10 @@ namespace Game.Player
         float _chargedJumpStarted = float.NegativeInfinity;
         bool _chargedJumpQueued;
         bool _chargedJumpAscending;
+        float _lastSlidePress = float.NegativeInfinity;
+        float _slideEndTime = float.NegativeInfinity;
+        float _slideVelocity;
+        float _slideJumpCarryUntil = float.NegativeInfinity;
 
         PlayerMovementConfig Cfg => _stats.Config;
 
@@ -87,11 +91,14 @@ namespace Game.Player
         {
             _input.Disable();
             CancelChargedJump();
+            ResetGroundSlide();
         }
 
         void OnApplicationFocus(bool hasFocus)
         {
-            if (!hasFocus) CancelChargedJump();
+            if (hasFocus) return;
+            CancelChargedJump();
+            ResetGroundSlide();
         }
         void OnDestroy() => _input.Dispose();
 
@@ -103,9 +110,12 @@ namespace Game.Player
 
             if (_input.JumpPressedThisFrame) _lastJumpPressedTime = Time.time;
             if (_input.DashPressedThisFrame) _lastDashPressedTime = Time.time;
+            if (Time.timeScale == 0f) _lastSlidePress = float.NegativeInfinity;
+            else if (_abilities.groundSlide && _input.GroundSlidePressed) _lastSlidePress = Time.time;
 
             float x = _input.MoveX;
-            bool canTurn = State != PlayerState.Dashing && Time.time >= _wallJumpLockUntil;
+            bool canTurn = State != PlayerState.Dashing && Time.time >= _wallJumpLockUntil &&
+                Time.time >= _slideEndTime && Time.time >= _slideJumpCarryUntil;
             if (canTurn && Mathf.Abs(x) > 0.1f) FacingLeft = x < 0f;
         }
 
@@ -180,6 +190,7 @@ namespace Game.Player
             {
                 CancelChargedJump();
                 _chargedJumpAscending = false;
+                ResetGroundSlide();
                 State = PlayerState.Dashing;
                 _wasDashing = true;
                 _rb.linearVelocity = new Vector3(_dashDir.x, _dashDir.y, 0f) * Cfg.dashSpeed;
@@ -193,11 +204,17 @@ namespace Game.Player
             }
 
             // --- Horizontal -----------------------------------------------------------
-            float target = input * _stats.MoveSpeed;
-            float accel = Mathf.Abs(target) > 0.01f ? Cfg.acceleration : Cfg.deceleration;
-            if (!grounded) accel *= Cfg.airControl;
-            if (now < _wallJumpLockUntil) accel *= 0.2f;
-            v.x = Mathf.MoveTowards(v.x, target, accel * dt);
+            bool groundSliding = UpdateGroundSlide(grounded, input, v.x, now);
+            if (groundSliding) v.x = _slideVelocity;
+            // Au décollage, garder la vitesse de glissade. La physique peut toujours freiner contre un obstacle.
+            else if (grounded || now >= _slideJumpCarryUntil)
+            {
+                float target = input * _stats.MoveSpeed;
+                float accel = Mathf.Abs(target) > 0.01f ? Cfg.acceleration : Cfg.deceleration;
+                if (!grounded) accel *= Cfg.airControl;
+                if (now < _wallJumpLockUntil) accel *= 0.2f;
+                v.x = Mathf.MoveTowards(v.x, target, accel * dt);
+            }
 
             // --- Accroche au mur ------------------------------------------------------
             bool pushingIntoWall = wallDir != 0 && input * wallDir > 0.1f;
@@ -219,9 +236,15 @@ namespace Game.Player
             {
                 if (now - _lastGroundedTime <= Cfg.coyoteTime)
                 {
-                    v.y = JumpVelocity(_stats.JumpHeight);
+                    float height = _stats.JumpHeight + (groundSliding ? Cfg.groundSlideJumpHeightBonus : 0f);
+                    v.y = JumpVelocity(height);
                     _lastGroundedTime = float.NegativeInfinity;
                     ConsumeJump(ref sliding);
+                    if (groundSliding)
+                    {
+                        grounded = false;
+                        _slideJumpCarryUntil = now + Cfg.groundSlideJumpCarryTime;
+                    }
                     Jumped?.Invoke();
                 }
                 else if (_abilities.wallJump && now - _lastWallTime <= Cfg.coyoteTime)
@@ -266,10 +289,39 @@ namespace Game.Player
                 : PlayerState.Airborne;
         }
 
+        bool UpdateGroundSlide(bool grounded, float input, float horizontalVelocity, float now)
+        {
+            if (!grounded || !_abilities.groundSlide)
+            {
+                _slideEndTime = float.NegativeInfinity;
+                return false;
+            }
+
+            _slideJumpCarryUntil = float.NegativeInfinity;
+            if (now < _slideEndTime) return true;
+            if (now - _lastSlidePress > Cfg.inputBufferTime) return false;
+
+            float direction = Mathf.Abs(input) > 0.1f ? Mathf.Sign(input) : (FacingLeft ? -1f : 1f);
+            _slideVelocity = direction * Mathf.Max(horizontalVelocity * direction,
+                _stats.MoveSpeed + Cfg.groundSlideSpeedBonus);
+            _slideEndTime = now + Cfg.groundSlideDuration;
+            _lastSlidePress = float.NegativeInfinity;
+            FacingLeft = direction < 0f;
+            return true;
+        }
+
+        void ResetGroundSlide()
+        {
+            _slideEndTime = float.NegativeInfinity;
+            _lastSlidePress = float.NegativeInfinity;
+            _slideJumpCarryUntil = float.NegativeInfinity;
+        }
+
         void ConsumeJump(ref bool sliding)
         {
             _lastJumpPressedTime = float.NegativeInfinity;
             sliding = false;
+            ResetGroundSlide();
             CancelChargedJump();
             _chargedJumpAscending = false;
         }
@@ -360,6 +412,7 @@ namespace Game.Player
             _controlEnabled = enabled;
             if (!enabled)
             {
+                ResetGroundSlide();
                 CancelChargedJump();
                 _chargedJumpAscending = false;
                 if (_rb != null) _rb.linearVelocity = Vector3.zero;
@@ -375,6 +428,7 @@ namespace Game.Player
             _rb.linearVelocity = Vector3.zero;
             _dashEndTime = float.NegativeInfinity;
             _wasDashing = false;
+            ResetGroundSlide();
             CancelChargedJump();
             _chargedJumpAscending = false;
             RefillAirResources();

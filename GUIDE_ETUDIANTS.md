@@ -65,6 +65,12 @@ Maintiens **C**, **Y** à la manette ou **CHARGE** au tactile en étant au sol. 
 
 Dans **Config du mouvement → Saut chargé**, `Charged Jump Time` règle la durée minimale (0,5 s), `Charged Jump Height` la hauteur (4 unités) et `Charged Jump Shake` l’amplitude du tremblement (0,05 unité).
 
+**Glissade au sol.** Le pouvoir s’achète avec `Upgrade_GroundSlide`, déjà inscrit dans le GameConfig. Glisse cet asset dans le champ `Upgrade` d’une `UpgradeBox`. Le prix se règle avec `Base Cost` (150 par défaut).
+
+Appuie sur **V**, **B** à la manette (bouton de droite) ou **GLISSE** au tactile pour glisser au sol. Appuie sur **Saut** pendant la glissade pour garder ton élan et sauter un peu plus haut. Maintiens Saut pour atteindre la hauteur maximale, comme pour le saut normal.
+
+Dans **Config du mouvement → Glissade au sol**, règle `Ground Slide Duration` (durée, 0,55 s), `Ground Slide Speed Bonus` (vitesse ajoutée, 5 unités/s), `Ground Slide Jump Height Bonus` (hauteur ajoutée, 1,15 unité) et `Ground Slide Jump Carry Time` (durée pendant laquelle le saut conserve sa vitesse de glissade, 0,45 s).
+
 ### Upgrades : `Data/Upgrades/` (Tools → Game → Dossier des upgrades)
 Chaque upgrade est un asset :
 | Valeur | Effet |

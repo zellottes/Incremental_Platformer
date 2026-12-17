@@ -65,5 +65,15 @@ namespace Game.Player
         [Min(0f)] public float dashCooldown = 0.1f;
         [Tooltip("Après un dash vers le haut, part de la vitesse verticale conservée (0 = on s'arrête net, 1 = tout).")]
         [Range(0f, 1f)] public float upDashMomentumKept = 0.4f;
+
+        [Header("Glissade au sol")]
+        [Tooltip("Durée de la glissade au sol, en secondes.")]
+        [Min(0.01f)] public float groundSlideDuration = 0.35f;
+        [Tooltip("Vitesse ajoutée à la vitesse de course pendant la glissade.")]
+        [Min(0f)] public float groundSlideSpeedBonus = 3f;
+        [Tooltip("Hauteur ajoutée au saut normal si le joueur saute pendant la glissade.")]
+        [Min(0f)] public float groundSlideJumpHeightBonus = 0.65f;
+        [Tooltip("Durée pendant laquelle le saut garde sa vitesse horizontale avant que le joueur reprenne le contrôle.")]
+        [Min(0f)] public float groundSlideJumpCarryTime = 0.3f;
     }
 }

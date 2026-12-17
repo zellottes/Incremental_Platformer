@@ -174,6 +174,7 @@ namespace Game.Core
                 playerAbilities.wallJump = p.HasWallJump;
                 playerAbilities.dash = p.HasDash;
                 playerAbilities.chargedJump = p.HasChargedJump;
+                playerAbilities.groundSlide = p.HasGroundSlide;
                 playerAbilities.airJumps = p.AirJumps;
                 playerAbilities.dashCharges = 1 + p.ExtraDashes;
                 playerAbilities.directionalDash = p.HasDirectionalDash;

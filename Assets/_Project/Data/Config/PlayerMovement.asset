@@ -33,5 +33,9 @@ MonoBehaviour:
   chargedJumpTime: 0.5
   chargedJumpHeight: 10
   chargedJumpShake: 0.05
+  groundSlideDuration: 0.55
+  groundSlideSpeedBonus: 5
+  groundSlideJumpHeightBonus: 1.15
+  groundSlideJumpCarryTime: 0.45
   dashCooldown: 0.1
   upDashMomentumKept: 0.4

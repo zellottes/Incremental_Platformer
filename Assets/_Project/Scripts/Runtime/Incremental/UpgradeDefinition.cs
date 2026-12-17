@@ -68,6 +68,8 @@ namespace Game.Incremental
         Unlock = 24,
         [Tooltip("Débloque le saut chargé.")]
         UnlockChargedJump = 25,
+        [Tooltip("Débloque la glissade au sol et le saut avec élan.")]
+        UnlockGroundSlide = 26,
     }
 
     /// <summary>

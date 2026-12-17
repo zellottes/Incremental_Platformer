@@ -26,6 +26,10 @@ namespace Game.Player
         [Tooltip("Pouvoir débloqué par l'amélioration Saut chargé.")]
         public bool chargedJump;
 
+        [Header("Glissade au sol")]
+        [Tooltip("Pouvoir débloqué par l’amélioration Glissade.")]
+        public bool groundSlide;
+
         [Header("Dash")]
         public bool dash;
         [Tooltip("Nombre de dashs avant de devoir toucher le sol ou un mur.")]
