@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Upgrade_PriceDiscount
   m_EditorClassIdentifier: Game.Runtime::Game.Incremental.UpgradeDefinition
   id: price_discount
-  displayName: "N\xE9gociateur"
+  displayName: "Negociateur"
   gainText: 
   description: "\u22125 % sur tous les prix"
   icon: {fileID: 0}

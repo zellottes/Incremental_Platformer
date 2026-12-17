@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Upgrade_ChargedJump
   m_EditorClassIdentifier: Game.Runtime::Game.Incremental.UpgradeDefinition
   id: charged_jump
-  displayName: Saut chargé
+  displayName: Saut charge
   gainText: 
-  description: Maintiens C ou CHARGE au sol, puis relâche quand le tremblement s’arrête.
+  description: Maintiens C ou CHARGE au sol, puis relache quand le tremblement s’arrete.
   icon: {fileID: 0}
   effect: 25
   valuePerLevel: 1

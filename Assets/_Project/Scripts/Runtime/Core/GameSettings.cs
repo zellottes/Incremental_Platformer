@@ -80,7 +80,7 @@ namespace Game.Core
             Changed?.Invoke();
         }
 
-        public static string Label(TouchLayout l) => l == TouchLayout.Arrows ? "Flèches" : "Joystick";
+        public static string Label(TouchLayout l) => l == TouchLayout.Arrows ? "Fleches" : "Joystick";
 
         public static string Label(TouchVisibility v) => v switch
         {

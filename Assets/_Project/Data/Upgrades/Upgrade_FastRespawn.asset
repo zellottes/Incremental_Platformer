@@ -15,7 +15,7 @@ MonoBehaviour:
   id: fast_respawn
   displayName: Respawn rapide
   gainText: 
-  description: "Niv. 1 : 2\xD7 plus rapide. Niv. 2 : instantan\xE9"
+  description: "Niv. 1 : 2\xD7 plus rapide. Niv. 2 : instantane"
   icon: {fileID: 0}
   effect: 23
   valuePerLevel: 0.5

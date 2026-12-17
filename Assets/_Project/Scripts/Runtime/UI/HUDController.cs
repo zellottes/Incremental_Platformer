@@ -41,7 +41,7 @@ namespace Game.UI
             EnsureStatusText();
 
             if (_gm != null && _gm.OfflineIncomeOnStart > 0)
-                ShowMessage($"Pendant ton absence, tes clones ont gagné\n<color=#FFD54A>+{NumberFormat.Format(_gm.OfflineIncomeOnStart)}</color>", 4f);
+                ShowMessage($"Pendant ton absence, tes clones ont gagne\n<color=#FFD54A>+{NumberFormat.Format(_gm.OfflineIncomeOnStart)}</color>", 4f);
         }
 
         void OnDestroy()
@@ -51,7 +51,7 @@ namespace Game.UI
         }
 
         void OnLapCancelled() =>
-            ShowMessage("<color=#FF8080>Tour annulé</color>\n<size=65%>retour sur la ligne de départ sans passer par l'arrivée</size>");
+            ShowMessage("<color=#FF8080>Tour annule</color>\n<size=65%>retour sur la ligne de depart sans passer par l'arrivee</size>");
 
         void EnsureStatusText()
         {
@@ -68,12 +68,12 @@ namespace Game.UI
         {
             _sb.Clear();
             if (r.NewRecord) _sb.Append("<color=#FFD54A>NOUVEAU RECORD !</color>\n");
-            _sb.Append($"Tour terminé : {NumberFormat.FormatTime(r.Time)}   +{NumberFormat.Format(r.ScoreGained)}");
+            _sb.Append($"Tour termine : {NumberFormat.FormatTime(r.Time)}   +{NumberFormat.Format(r.ScoreGained)}");
 
             _sb.Append("\n<size=65%>");
             if (r.PerfectBonus > 0) _sb.Append($"Parfait +{r.PerfectBonus:P0}   ");
-            if (r.StreakBonus > 0) _sb.Append($"Série ×{r.Streak} +{r.StreakBonus:P0}   ");
-            if (r.CoinBonus > 0) _sb.Append($"Pièces ×{r.CoinsCollected} +{r.CoinBonus:P0}   ");
+            if (r.StreakBonus > 0) _sb.Append($"Serie ×{r.Streak} +{r.StreakBonus:P0}   ");
+            if (r.CoinBonus > 0) _sb.Append($"Pieces ×{r.CoinsCollected} +{r.CoinBonus:P0}   ");
             if (r.RecordBonusScore > 0) _sb.Append($"Prime de record +{NumberFormat.Format(r.RecordBonusScore)}");
             if (!r.Clean) _sb.Append("(mort pendant le tour : pas de record)");
             _sb.Append("</size>");
@@ -153,12 +153,12 @@ namespace Game.UI
         {
             _sb.Clear();
             if (p.StreakCap > 0)
-                _sb.Append($"Série : {p.Streak}  (+{p.CurrentStreakBonus:P0} / max {p.StreakCap:P0})\n");
+                _sb.Append($"Serie : {p.Streak}  (+{p.CurrentStreakBonus:P0} / max {p.StreakCap:P0})\n");
             if (_respawn != null && _respawn.shieldsPerLap > 0)
                 _sb.Append($"Boucliers : {_respawn.ShieldsLeft}/{_respawn.shieldsPerLap}\n");
             var coins = CoinManager.Instance;
             if (coins != null && coins.ActiveCount > 0)
-                _sb.Append($"Pièces : {coins.CollectedThisLap}/{coins.ActiveCount}\n");
+                _sb.Append($"Pieces : {coins.CollectedThisLap}/{coins.ActiveCount}\n");
             if (p.PriceDiscount > 0)
                 _sb.Append($"Prix −{p.PriceDiscount:P0}\n");
             return _sb.ToString();

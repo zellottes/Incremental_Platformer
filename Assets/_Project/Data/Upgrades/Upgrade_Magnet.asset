@@ -15,7 +15,7 @@ MonoBehaviour:
   id: magnet
   displayName: Aimant
   gainText: 
-  description: "Attire les pi\xE8ces (de pr\xE8s, puis de loin)"
+  description: "Attire les pieces (de pres, puis de loin)"
   icon: {fileID: 0}
   effect: 13
   valuePerLevel: 2.5

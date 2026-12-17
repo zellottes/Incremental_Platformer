@@ -15,7 +15,7 @@ MonoBehaviour:
   id: champion_clone
   displayName: Clone champion
   gainText: 
-  description: "Un clone dor\xE9 qui rapporte 100 % du score par tour"
+  description: "Un clone dore qui rapporte 100 % du score par tour"
   icon: {fileID: 0}
   effect: 15
   valuePerLevel: 1

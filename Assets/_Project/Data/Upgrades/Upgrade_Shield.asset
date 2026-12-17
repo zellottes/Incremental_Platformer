@@ -15,7 +15,7 @@ MonoBehaviour:
   id: shield
   displayName: Seconde chance
   gainText: 
-  description: "+1 coup absorb\xE9 par tour"
+  description: "+1 coup absorbe par tour"
   icon: {fileID: 0}
   effect: 22
   valuePerLevel: 1

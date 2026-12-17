@@ -15,7 +15,7 @@ MonoBehaviour:
   id: clone_lvl2
   displayName: +1 Clone niv. 2
   gainText: +{0} clone niv. 2
-  description: "Un fant\xF4me rejoue ton meilleur tour du niveau 2"
+  description: "Un fantome rejoue ton meilleur tour du niveau 2"
   icon: {fileID: 0}
   effect: 1
   valuePerLevel: 1

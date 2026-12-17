@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Upgrade_WallGrip
   m_EditorClassIdentifier: Game.Runtime::Game.Incremental.UpgradeDefinition
   id: wall_grip
-  displayName: "Grip renforc\xE9"
+  displayName: "Grip renforce"
   gainText: 
-  description: "Niv. 1 : glissade 2\xD7 plus lente. Niv. 2 : accroch\xE9"
+  description: "Niv. 1 : glissade 2\xD7 plus lente. Niv. 2 : accroche"
   icon: {fileID: 0}
   effect: 19
   valuePerLevel: 0.5

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: ground_slide
   displayName: Glissade
   gainText:
-  description: Glisse au sol puis saute pour garder ton élan.
+  description: Glisse au sol puis saute pour garder ton elan.
   icon: {fileID: 0}
   effect: 26
   valuePerLevel: 1

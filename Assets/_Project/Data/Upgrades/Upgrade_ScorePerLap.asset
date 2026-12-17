@@ -15,7 +15,7 @@ MonoBehaviour:
   id: score_per_lap
   displayName: +5 Score/tour
   gainText: "+{0} score/tour"
-  description: "+5 score \xE0 chaque tour. Le total double tous les 5 niveaux"
+  description: "+5 score a chaque tour. Le total double tous les 5 niveaux"
   icon: {fileID: 0}
   effect: 0
   valuePerLevel: 5
