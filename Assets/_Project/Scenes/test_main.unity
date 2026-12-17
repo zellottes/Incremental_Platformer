@@ -2704,6 +2704,30 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2545099861010105607, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545099861010105607, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2545099861010105607, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010361905606543188, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010361905606543188, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3010361905606543188, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4658145744152004770, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4279507487
@@ -2711,6 +2735,14 @@ PrefabInstance:
     - target: {fileID: 4658145744152004770, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050467227630078598, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050467227630078598, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5623726235145289305, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -2727,6 +2759,14 @@ PrefabInstance:
     - target: {fileID: 7543506555906627348, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
       propertyPath: m_Name
       value: PauseMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 7976072215439228321, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7976072215439228321, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8347674954862252483, guid: 06f68b66b574e2b40ab643b3ab79ee2d, type: 3}
       propertyPath: m_Pivot.x
