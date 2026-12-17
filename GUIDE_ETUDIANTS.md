@@ -206,6 +206,7 @@ Tout est dans `Art/Characters/Animations`. **Tools → Game → Animator du joue
 | `WallSlide` (`Player_WallSlide`) | 4 | En glissant contre un mur |
 | `Dash` (`Player_Dash`) | 5 | Pendant un dash |
 | `Glide` (`Player_Glide`) | 6 | En planant |
+| `GroundSlide` (`Player_GroundSlide`) | 7 | Pendant la glissade au sol |
 
 Le jeu envoie aussi `SpeedX` (vitesse horizontale), `SpeedY` (vitesse verticale, positive en montant) et `Grounded` (au sol). Tu peux t'en servir pour tes propres transitions.
 

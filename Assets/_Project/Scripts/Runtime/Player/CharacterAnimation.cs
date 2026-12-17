@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Game.Player
 {
     /// <summary>
-    /// Ce que fait le personnage, vu par l'animation. La valeur (0 à 6) est envoyée au paramètre « State » de l'Animator.
+    /// Ce que fait le personnage, vu par l'animation. La valeur (0 à 7) est envoyée au paramètre « State » de l'Animator.
     /// ⚠️ Ne change pas les numéros : les transitions de l'Animator Controller les utilisent.
     /// </summary>
     public enum CharacterAnim
@@ -16,6 +16,7 @@ namespace Game.Player
         WallSlide = 4, // accroché à un mur
         Dash = 5,      // pendant un dash
         Glide = 6,     // en planant
+        GroundSlide = 7, // en glissant au sol
     }
 
     /// <summary>
@@ -57,6 +58,7 @@ namespace Game.Player
             PlayerState.Dashing => CharacterAnim.Dash,
             PlayerState.WallSliding => CharacterAnim.WallSlide,
             PlayerState.Gliding => CharacterAnim.Glide,
+            PlayerState.GroundSliding => CharacterAnim.GroundSlide,
             PlayerState.Grounded => Mathf.Abs(velocity.x) > RunThreshold ? CharacterAnim.Run : CharacterAnim.Idle,
             _ => velocity.y > 0.1f ? CharacterAnim.Jump : CharacterAnim.Fall,
         };
@@ -75,7 +77,8 @@ namespace Game.Player
             if (_params.Contains(StateHash)) _animator.SetInteger(StateHash, (int)anim);
             if (_params.Contains(SpeedXHash)) _animator.SetFloat(SpeedXHash, Mathf.Abs(velocity.x));
             if (_params.Contains(SpeedYHash)) _animator.SetFloat(SpeedYHash, velocity.y);
-            if (_params.Contains(GroundedHash)) _animator.SetBool(GroundedHash, state == PlayerState.Grounded);
+            if (_params.Contains(GroundedHash))
+                _animator.SetBool(GroundedHash, state == PlayerState.Grounded || state == PlayerState.GroundSliding);
             if (_params.Contains(RunSpeedHash))
                 _animator.SetFloat(RunSpeedHash, anim == CharacterAnim.Run ? RunSpeedFor(velocity.x, referenceRunSpeed) : 1f);
         }

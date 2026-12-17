@@ -10,6 +10,7 @@ namespace Game.Player
         WallSliding = 2,
         Dashing = 3,
         Gliding = 4,
+        GroundSliding = 5,
     }
 
     /// <summary>
@@ -127,7 +128,7 @@ namespace Game.Player
                 return;
             }
 
-            if (_input.ChargedJumpPressed && State == PlayerState.Grounded)
+            if (_input.ChargedJumpPressed && (State == PlayerState.Grounded || State == PlayerState.GroundSliding))
                 _chargedJumpStarted = Time.time;
 
             if (_input.ChargedJumpReleased)
@@ -282,8 +283,9 @@ namespace Game.Player
 
             v.z = 0f;
             _rb.linearVelocity = v;
-            if (grounded && State != PlayerState.Grounded && State != PlayerState.Dashing) Landed?.Invoke();
-            State = grounded ? PlayerState.Grounded
+            if (grounded && State != PlayerState.Grounded && State != PlayerState.GroundSliding &&
+                State != PlayerState.Dashing) Landed?.Invoke();
+            State = grounded ? (groundSliding ? PlayerState.GroundSliding : PlayerState.Grounded)
                 : sliding ? PlayerState.WallSliding
                 : gliding ? PlayerState.Gliding
                 : PlayerState.Airborne;
