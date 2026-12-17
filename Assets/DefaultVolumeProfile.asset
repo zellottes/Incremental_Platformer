@@ -18,10 +18,10 @@ MonoBehaviour:
     m_Value: 1
   gaussianStart:
     m_OverrideState: 1
-    m_Value: 20
+    m_Value: 30
   gaussianEnd:
     m_OverrideState: 1
-    m_Value: 50
+    m_Value: 40
   gaussianMaxRadius:
     m_OverrideState: 1
     m_Value: 1.5
@@ -30,10 +30,10 @@ MonoBehaviour:
     m_Value: 0
   focusDistance:
     m_OverrideState: 1
-    m_Value: 10
+    m_Value: 3.95
   aperture:
     m_OverrideState: 1
-    m_Value: 5.6
+    m_Value: 3.3
   focalLength:
     m_OverrideState: 1
     m_Value: 50
@@ -61,7 +61,7 @@ MonoBehaviour:
   active: 1
   mode:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 3
   neutralHDRRangeReductionMode:
     m_OverrideState: 1
     m_Value: 2
@@ -70,10 +70,10 @@ MonoBehaviour:
     m_Value: 3
   agxContrast:
     m_OverrideState: 1
-    m_Value: 1.193
+    m_Value: 1.4
   agxMidGrey:
     m_OverrideState: 1
-    m_Value: 0.18
+    m_Value: 0.15
   hueShiftAmount:
     m_OverrideState: 1
     m_Value: 0
@@ -107,13 +107,13 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_Value: {x: 1, y: 0.9834598, z: 0.93383825, w: 0}
   midtones:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_Value: {x: 1, y: 0.97444385, z: 0.9511507, w: 0}
   highlights:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_Value: {x: 1, y: 0.9769374, z: 0.96160257, w: 0}
   shadowsStart:
     m_OverrideState: 1
     m_Value: 0
@@ -181,7 +181,7 @@ MonoBehaviour:
   active: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 5
   tintColor:
     m_OverrideState: 1
     m_Value: {r: 1, g: 1, b: 1, a: 1}
@@ -310,7 +310,7 @@ MonoBehaviour:
     m_Value: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   balance:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: -0
 --- !u!114 &-4677161245245875610
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -329,7 +329,7 @@ MonoBehaviour:
     m_Value: 0
   intensity:
     m_OverrideState: 1
-    m_Value: 0.34
+    m_Value: 0.3
   response:
     m_OverrideState: 1
     m_Value: 0.8
@@ -357,7 +357,7 @@ MonoBehaviour:
     m_Value: 0.9
   intensity:
     m_OverrideState: 1
-    m_Value: 0.5
+    m_Value: 2
   scatter:
     m_OverrideState: 1
     m_Value: 0.7
@@ -401,10 +401,10 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 0.5
   contrast:
     m_OverrideState: 1
-    m_Value: 50
+    m_Value: 60
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 1, g: 1, b: 1, a: 1}
@@ -413,7 +413,7 @@ MonoBehaviour:
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: 10
+    m_Value: 15
 --- !u!114 &-2780012421532772466
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -429,7 +429,7 @@ MonoBehaviour:
   active: 1
   distance:
     m_OverrideState: 1
-    m_Value: 171
+    m_Value: 35
   baseHeight:
     m_OverrideState: 1
     m_Value: 0
@@ -444,10 +444,10 @@ MonoBehaviour:
     m_Value: 0
   density:
     m_OverrideState: 1
-    m_Value: 0.2
+    m_Value: 0.4
   attenuationDistance:
     m_OverrideState: 1
-    m_Value: 162.6
+    m_Value: 155.4
   enableAPVContribution:
     m_OverrideState: 1
     m_Value: 0
@@ -462,7 +462,7 @@ MonoBehaviour:
     m_Value: 0.4
   scattering:
     m_OverrideState: 1
-    m_Value: 0.15
+    m_Value: 0.1
   tint:
     m_OverrideState: 1
     m_Value: {r: 1, g: 1, b: 1, a: 1}
@@ -474,7 +474,7 @@ MonoBehaviour:
     m_Value: 128
   blurIterations:
     m_OverrideState: 1
-    m_Value: 2
+    m_Value: 1
   enabled:
     m_OverrideState: 1
     m_Value: 1
@@ -869,13 +869,13 @@ MonoBehaviour:
   active: 1
   lift:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_Value: {x: 1, y: 0.98440546, z: 0.98440546, w: 0}
   gamma:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_Value: {x: 1, y: 0.9672293, z: 0.9441803, w: 0.091743104}
   gain:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
+    m_Value: {x: 1, y: 0.97326773, z: 0.9580104, w: 0.18348621}
 --- !u!114 &4834168883677264704
 MonoBehaviour:
   m_ObjectHideFlags: 3
