@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.cqf.urpvolumetricfog": "https://github.com/CristianQiu/Unity-URP-Volumetric-Light.git",
     "com.unity.2d.animation": "17.0.3",
     "com.unity.2d.psdimporter": "16.0.2",
     "com.unity.2d.sprite": "1.0.0",
