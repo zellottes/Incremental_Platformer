@@ -998,7 +998,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b9f04b39e964b1488700e6de7c2cb8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.UI.TitleMenu
-  gameScene: Main
+  gameScene: Scene_Mix_Test
   mainPanel: {fileID: 8344192344209594377}
   playButton: {fileID: 4772164798228890479}
   playLabel: {fileID: 8954579386629907356}
